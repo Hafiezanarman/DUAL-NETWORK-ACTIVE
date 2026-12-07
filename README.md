@@ -2,7 +2,7 @@
 
 **Module Name:** DUAL NETWORK ACTIVE  
 **Module ID:** `cj7_dual_network_active`  
-**Version:** `v1.0.3`  
+**Version:** `v1.0.4`  
 **Author:** CJ7xGAMING  
 **License:** MIT  
 **Platform:** Android 12–17 (ARM64)  
@@ -79,6 +79,12 @@ Premium AMOLED dashboard (Crimson Red / Titanium Gray / CJ7xGAMING branding):
 - Gaming Network Mode
 - Module Information
 
+### Fix WebUI (v1.0.4)
+- Fitur/config/toggle tidak lagi kosong (`-`) saat `state.json` belum siap atau `fetch()` diblokir WebView.
+- Dashboard render langsung dari fallback bawaan + `state.js` snapshot.
+- Config nyata dibaca dari `config/settings.conf` via bridge KernelSU/APatch (`webui.sh get-config`).
+- State ditulis atomik dan dimirror ke `webroot/state.json` + `webroot/state.js`.
+
 ### Controls
 - Enable/Disable Dual Network Monitoring
 - Enable/Disable Keep Wi-Fi + Mobile Data Active (best-effort radio enable)
@@ -86,6 +92,8 @@ Premium AMOLED dashboard (Crimson Red / Titanium Gray / CJ7xGAMING branding):
 - Enable/Disable Gaming Network Mode
 - Enable/Disable Network Diagnostics
 - Enable/Disable Safe TCP Tweaks (optional, reversible)
+- Enable/Disable Logging
+- Set Monitor Interval (5/10/15/30/60 detik, cycle)
 - Restore Default Settings
 
 > The WebUI reads real data from `webroot/state.json` written by the module service, with a built-in `state.js` snapshot fallback so feature cards and toggles stay readable even when `fetch()` is blocked or the service has not written state yet.  
@@ -125,7 +133,7 @@ dualnet restart    # Restart background monitor
 
 ## Installation
 
-1. Download the `DUAL-NETWORK-ACTIVE-v1.0.3.zip`.
+1. Download the `DUAL-NETWORK-ACTIVE-v1.0.4.zip`.
 2. Flash in **Magisk / KernelSU / APatch**.
 3. Reboot.
 4. Open the module WebUI (if supported) or run:
@@ -201,7 +209,9 @@ DUAL-NETWORK-ACTIVE/
 ├── webroot/
 │   ├── index.html
 │   ├── style.css
-│   └── script.js
+│   ├── script.js
+│   ├── state.js
+│   └── state.json
 ├── config/
 │   └── settings.conf
 ├── logs/
@@ -239,10 +249,15 @@ Remove the module from Magisk/KernelSU/APatch and reboot.
 
 ## Changelog
 
+### v1.0.4
+- Version bump to v1.0.4 (versionCode 104)
+- Updated all metadata/WebUI/state/package naming to v1.0.4
+- Includes WebUI feature-read fix (fallback `state.js` + direct config read) and `Logging` + `Monitor Interval` controls
+
 ### v1.0.3
 - Added WebUI theme switcher with Dark Purple and Liquid Glass themes
-- Theme preference is persisted in browser localStorage
-- Version bump to v1.0.3 (versionCode 103)
+- Fixed WebUI features not being read/rendered (fallback `state.js`, direct config read, atomic state mirror)
+- Added `Logging` and `Monitor Interval` controls in WebUI
 
 ### v1.0.2
 - Keep Networks Active mode: best-effort keeps Wi-Fi and Mobile Data radios enabled
@@ -267,7 +282,7 @@ Remove the module from Magisk/KernelSU/APatch and reboot.
 
 - **Author:** CJ7xGAMING
 - **Project:** DUAL NETWORK ACTIVE
-- **Version:** v1.0.3
+- **Version:** v1.0.4
 - **YouTube:** https://www.youtube.com/@CJ7xGAM1NG
 
 MIT License.
