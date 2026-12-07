@@ -88,8 +88,8 @@ Premium AMOLED dashboard (Crimson Red / Titanium Gray / CJ7xGAMING branding):
 - Enable/Disable Safe TCP Tweaks (optional, reversible)
 - Restore Default Settings
 
-> The WebUI reads real data from `webroot/state.json` written by the module service.  
-> Toggle controls use the KernelSU/APatch WebUI exec bridge when available; otherwise use the CLI or edit `config/settings.conf`.
+> The WebUI reads real data from `webroot/state.json` written by the module service, with a built-in `state.js` snapshot fallback so feature cards and toggles stay readable even when `fetch()` is blocked or the service has not written state yet.  
+> Toggle controls use the KernelSU/APatch WebUI exec bridge when available; config values are read directly from `config/settings.conf` so toggles reflect the real settings. Otherwise use the CLI or edit `config/settings.conf`.
 
 ---
 
@@ -222,7 +222,8 @@ Logs are size-limited to avoid storage bloat.
 
 ## Troubleshooting
 
-- **WebUI shows “Waiting for module service state”:** reboot after install, or run `su -c dualnet start`.
+- **WebUI shows “Waiting for module service state”:** reboot after install, or run `su -c dualnet start`. The dashboard still shows default/fallback values and feature toggles instead of a blank page.
+- **Feature toggles show “-”:** reopen the WebUI after the module is installed (the page reads `config/settings.conf` through the WebUI exec bridge). If the bridge is unavailable, edit `/data/adb/modules/cj7_dual_network_active/config/settings.conf` manually.
 - **Cellular interface shows unknown:** some devices expose rmnet/ccmni only when mobile data is active; run `dualnet diagnose`.
 - **Latency/packet loss unknown:** `ping` behavior varies by ROM/busybox; diagnostics remain read-only.
 - **Another network module conflicts:** `dualnet diagnose` will warn about common conflicting module names.
