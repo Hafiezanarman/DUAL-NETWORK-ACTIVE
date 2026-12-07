@@ -2,7 +2,7 @@
 
 **Module Name:** DUAL NETWORK ACTIVE  
 **Module ID:** `cj7_dual_network_active`  
-**Version:** `v1.0.2`  
+**Version:** `v1.0.3`  
 **Author:** CJ7xGAMING  
 **License:** MIT  
 **Platform:** Android 12–17 (ARM64)  
@@ -66,6 +66,8 @@ Displays real device/network information:
 
 Premium AMOLED dashboard (Crimson Red / Titanium Gray / CJ7xGAMING branding):
 
+- Selectable themes: **Crimson** (default), **Dark Purple**, and **Liquid Glass** (glassmorphism)
+- Theme choice is saved locally and restored on the next visit
 - Dual Network Status
 - Wi-Fi Status
 - Mobile Data Status
@@ -123,7 +125,7 @@ dualnet restart    # Restart background monitor
 
 ## Installation
 
-1. Download the `DUAL-NETWORK-ACTIVE-v1.0.2.zip`.
+1. Download the `DUAL-NETWORK-ACTIVE-v1.0.3.zip`.
 2. Flash in **Magisk / KernelSU / APatch**.
 3. Reboot.
 4. Open the module WebUI (if supported) or run:
@@ -236,6 +238,11 @@ Remove the module from Magisk/KernelSU/APatch and reboot.
 
 ## Changelog
 
+### v1.0.3
+- Added WebUI theme switcher with Dark Purple and Liquid Glass themes
+- Theme preference is persisted in browser localStorage
+- Version bump to v1.0.3 (versionCode 103)
+
 ### v1.0.2
 - Keep Networks Active mode: best-effort keeps Wi-Fi and Mobile Data radios enabled
 - Added WebUI toggle and `dualnet keep` command
@@ -259,7 +266,7 @@ Remove the module from Magisk/KernelSU/APatch and reboot.
 
 - **Author:** CJ7xGAMING
 - **Project:** DUAL NETWORK ACTIVE
-- **Version:** v1.0.2
+- **Version:** v1.0.3
 - **YouTube:** https://www.youtube.com/@CJ7xGAM1NG
 
 MIT License.
